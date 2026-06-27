@@ -1,0 +1,24 @@
+# Build
+build/
+
+# ESP-IDF
+sdkconfig.old
+sdkconfig.ci
+
+# VSCode
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# CMake
+CMakeFiles/
+cmake_install.cmake
+
+# Logs
+*.log
