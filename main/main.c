@@ -1,29 +1,16 @@
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-
+/**
+ * @file main.c
+ * @brief Diem vao chuong trinh - chi goi system_manager, khong chua logic nghiep vu.
+ */
+#include "system_manager.h"
 #include "esp_log.h"
-#include "esp_heap_caps.h"
 
-#include "app_tasks.h"
-
-static const char *TAG = "MAIN";
+static const char *TAG = "main";
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "========== SYSTEM START ==========");
+    ESP_LOGI(TAG, "=== He thong nhan dien mau cho nguoi mu mau (ESP-IDF) ===");
 
-    ESP_LOGI(TAG,
-             "Free Internal RAM : %u Bytes",
-             heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
-
-    ESP_LOGI(TAG,
-             "Free PSRAM        : %u Bytes",
-             heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
-
-    app_tasks_start();
-
-    while (1)
-    {
-        vTaskDelay(pdMS_TO_TICKS(1000));
-    }
+    ESP_ERROR_CHECK(system_manager_init());
+    system_manager_run(); /* khong bao gio tra ve */
 }

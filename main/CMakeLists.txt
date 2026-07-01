@@ -1,20 +1,24 @@
 idf_component_register(
     SRCS
         "main.c"
-        "app_tasks.c"
-        "camera.c"
-        "oled.c"
-        "led.c"
-        "button.c"
-        "color_detect.c"
-
-    INCLUDE_DIRS "."
-
+        "system_manager.c"
+        "camera_task.c"
+        "process_task.c"
+        "display_task.c"
+        "components/button/button.c"
+        "components/camera/camera.c"
+        "components/color/color_detect.c"
+        "components/led/led.c"
+        "components/oled/oled.c"
+    INCLUDE_DIRS
+        "."
+        "components/button"
+        "components/camera"
+        "components/color"
+        "components/led"
+        "components/oled"
     REQUIRES
-        esp_driver_gpio
-        esp_driver_i2c
-        esp_driver_ledc
-        esp_driver_rmt
-        esp_lcd
+        driver
         esp32-camera
+        led_strip
 )

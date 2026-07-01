@@ -1,0 +1,10 @@
+# Board nay co chip flash 4MB nhung sdkconfig truoc do dang de mac dinh 2MB (dung
+# "generic ESP32" default) - gay canh bao "Detected size(4096k) larger than the
+# size in the binary image header(2048k)" luc boot. Khong gay crash nhung nen
+# sua cho dung, de sau nay neu can tang partition/OTA thi khong bi gioi han oan.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# LUU Y: camera.c hien dung CAMERA_FB_IN_DRAM (KHONG can PSRAM), nen mình
+# KHONG bat CONFIG_SPIRAM o day nua. Neu sau nay ban xac nhan chac chan board
+# co PSRAM hoat dong tot va muon tang do phan giai/dung JPEG, co the tu bat
+# them qua "idf.py menuconfig" -> Component config -> ESP PSRAM.
